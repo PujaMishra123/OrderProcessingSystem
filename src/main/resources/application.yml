@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: order-processing
+  datasource:
+    url: jdbc:h2:mem:orders;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+# When true (default), if Redis is not listening on host/port, an embedded server is started (no Docker).
+# Set false to require a real Redis (e.g. docker compose up -d).
+orderprocessing:
+  redis:
+    embedded-auto-start: true
+
+demo:
+  run: true
+
+checkout:
+  sweeper-ms: 60000
+
+cache:
+  catalog-ttl-seconds: 120
+
+inventory:
+  redis-lock-key: lock:inventory
+  redis-lock-ttl-seconds: 30
